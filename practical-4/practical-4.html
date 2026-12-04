@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFest 2026 - Annual College Symposium</title>
+    <style>
+        /* Basic Reset and Page Styling */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        /* Header Section */
+        header {
+            background-color: #004080;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #002b55;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: #004080;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 5px;
+        }
+
+        /* Image Styling */
+        figure {
+            margin: 20px 0;
+            text-align: center;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        figcaption {
+            margin-top: 8px;
+            font-style: italic;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        /* Media Elements Styling */
+        audio,
+        video {
+            width: 100%;
+            max-width: 650px;
+            display: block;
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #004080;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Banner -->
+    <header>
+        <h1>TechFest 2026</h1>
+        <p>Annual Inter-College Technical & Cultural Symposium</p>
+    </header>
+
+    <!-- Simple Navigation Links -->
+    <nav>
+        <a href="#about">About Event</a>
+        <a href="#gallery">Event Poster</a>
+        <a href="#audio-promo">Theme Song</a>
+        <a href="#video-recap">Last Year Recap</a>
+    </nav>
+
+    <!-- Main Page Content -->
+    <main>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>Welcome to TechFest 2026</h2>
+            <p>
+                Join us for two days of coding competitions, robotics challenges, guest lectures,
+                and live cultural performances. Open to all undergraduate students!
+            </p>
+            <ul>
+                <li><strong>Date:</strong> December 18 – 19, 2026</li>
+                <li><strong>Venue:</strong> Main Auditorium & Computer Science Block</li>
+                <li><strong>Entry Fee:</strong> Free for registered students</li>
+            </ul>
+        </section>
+
+        <!-- Image Section using <figure> and <img> -->
+        <section id="gallery">
+            <h2>Official Event Banner</h2>
+            <figure>
+                <!-- Placeholder image URL used so it loads cleanly right away -->
+                <img src="https://placehold.co/800x400/004080/ffffff?text=TechFest+2026+Official+Banner"
+                    alt="TechFest 2026 Promotional Banner showing robotics and coding themes" width="800" height="400"
+                    loading="lazy">
+                <figcaption>Figure 1: Official promotional poster for TechFest 2026.</figcaption>
+            </figure>
+        </section>
+
+        <!-- Audio Section using <audio> and <source> -->
+        <section id="audio-promo">
+            <h2>Listen to the Official Event Anthem</h2>
+            <p>Get hyped for the event by listening to the official theme track composed by the College Music Club:</p>
+
+            <audio controls preload="metadata">
+                <source src="techfest-anthem.mp3" type="audio/mpeg">
+                <source src="techfest-anthem.ogg" type="audio/ogg">
+                Your browser does not support the HTML5 audio element.
+            </audio>
+        </section>
+
+        <!-- Video Section using <video>, <source>, and <track> -->
+        <section id="video-recap">
+            <h2>2025 Highlight Reel</h2>
+            <p>Watch the best moments from last year's hackathon and cultural night:</p>
+
+            <video controls width="650"
+                poster="https://placehold.co/650x360/002b55/ffffff?text=Click+to+Play+2025+Highlights"
+                preload="metadata">
+                <source src="techfest-highlights.mp4" type="video/mp4">
+                <source src="techfest-highlights.webm" type="video/webm">
+
+                <!-- Subtitles / Captions Track -->
+                <track src="captions-en.vtt" kind="captions" srclang="en" label="English" default>
+
+                Your browser does not support the HTML5 video tag.
+            </video>
+        </section>
+
+    </main>
+
+    <!-- Bottom Footer -->
+    <footer>
+        <p>© 2026 Department of Computer Science | Student Organizing Committee</p>
+    </footer>
+
+</body>
+
+</html>
