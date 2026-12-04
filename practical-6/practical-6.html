@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validated Student Registration Portal</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 25px 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #004080;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #004080;
+            font-size: 1.8em;
+        }
+
+        fieldset {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #004080;
+            padding: 0 8px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .hint {
+            display: block;
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        .inline-group label {
+            display: inline-block;
+            font-weight: normal;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        input[type="url"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        /* Visual feedback using HTML5 validation pseudo-classes */
+        input:focus:invalid,
+        select:focus:invalid,
+        textarea:focus:invalid {
+            border-color: #d93025;
+            outline: none;
+            box-shadow: 0 0 3px rgba(217, 48, 37, 0.3);
+        }
+
+        input:valid:not([type="radio"]):not([type="checkbox"]),
+        select:valid,
+        textarea:valid {
+            border-color: #188038;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 22px;
+            font-size: 1em;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0 8px;
+        }
+
+        button[type="submit"] {
+            background-color: #004080;
+            color: white;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #002b55;
+        }
+
+        button[type="reset"] {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #cccccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Student Registration Portal</h1>
+            <p>All fields marked with * are mandatory and validated before submission.</p>
+        </header>
+
+        <form action="#" method="POST">
+
+            <!-- Section 1: Personal & Account Details -->
+            <fieldset>
+                <legend>Personal & Account Details</legend>
+
+                <div class="form-group">
+                    <label for="fullname">Full Name: *</label>
+                    <input type="text" id="fullname" name="fullname" minlength="3" maxlength="50" pattern="[A-Za-z\s]+"
+                        title="Only alphabetic characters and spaces are allowed (3-50 characters)."
+                        placeholder="Enter your full name" required>
+                    <span class="hint">Letters and spaces only (3–50 characters).</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="rollno">College Roll Number: *</label>
+                    <input type="text" id="rollno" name="rollno" minlength="10" maxlength="10" pattern="[0-9]{10}"
+                        title="Enter a valid 10-digit numeric roll number." placeholder="e.g., 2610990123" required>
+                    <span class="hint">Must be an exact 10-digit number.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth: *</label>
+                    <input type="date" id="dob" name="dob" min="1995-01-01" max="2009-12-31" required>
+                    <span class="hint">Accepted birth dates: Jan 1, 1995 to Dec 31, 2009.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">College / Personal Email: *</label>
+                    <input type="email" id="email" name="email" maxlength="80" placeholder="student@college.edu"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number: *</label>
+                    <input type="tel" id="phone" name="phone" minlength="10" maxlength="10" pattern="[6-9][0-9]{9}"
+                        title="Enter a valid 10-digit mobile number starting with 6, 7, 8, or 9."
+                        placeholder="e.g., 9876543210" required>
+                    <span class="hint">10-digit mobile number starting with 6–9.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Create Portal Password: *</label>
+                    <input type="password" id="password" name="password" minlength="8" maxlength="20"
+                        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,20}"
+                        title="Must contain at least one number, one uppercase letter, one lowercase letter, and be 8-20 characters long."
+                        placeholder="8–20 characters" required>
+                    <span class="hint">8–20 characters with at least 1 uppercase, 1 lowercase, and 1 number.</span>
+                </div>
+            </fieldset>
+
+            <!-- Section 2: Academic & Additional Information -->
+            <fieldset>
+                <legend>Academic & Additional Information</legend>
+
+                <div class="form-group inline-group">
+                    <label>Gender: *</label>
+                    <input type="radio" id="male" name="gender" value="male" required>
+                    <label for="male">Male</label>
+
+                    <input type="radio" id="female" name="gender" value="female">
+                    <label for="female">Female</label>
+
+                    <input type="radio" id="other" name="gender" value="other">
+                    <label for="other">Other</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Select Department / Stream: *</label>
+                    <select id="department" name="department" required>
+                        <option value="" disabled selected>-- Choose your course --</option>
+                        <option value="cse">Computer Science & Engineering (CSE)</option>
+                        <option value="ece">Electronics & Communication (ECE)</option>
+                        <option value="me">Mechanical Engineering (ME)</option>
+                        <option value="bca">Bachelor of Computer Applications (BCA)</option>
+                        <option value="bba">Bachelor of Business Administration (BBA)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="semester">Current Semester: *</label>
+                    <input type="number" id="semester" name="semester" min="1" max="8" step="1"
+                        placeholder="Enter semester (1 to 8)" required>
+                    <span class="hint">Enter a whole number between 1 and 8.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="cgpa">Previous Qualifying Percentage (%): *</label>
+                    <input type="number" id="cgpa" name="percentage" min="45" max="100" step="0.01"
+                        placeholder="e.g., 85.50" required>
+                    <span class="hint">Minimum eligibility is 45% (up to 100%).</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="portfolio">GitHub / LinkedIn Profile URL (Optional):</label>
+                    <input type="url" id="portfolio" name="portfolio" placeholder="https://github.com/username">
+                </div>
+
+                <div class="form-group inline-group">
+                    <label>Campus Facilities & Clubs:</label>
+                    <input type="checkbox" id="hostel" name="facilities[]" value="hostel">
+                    <label for="hostel">Hostel Accommodation</label>
+
+                    <input type="checkbox" id="transport" name="facilities[]" value="transport">
+                    <label for="transport">College Bus Transport</label>
+
+                    <input type="checkbox" id="coding-club" name="facilities[]" value="coding_club">
+                    <label for="coding-club">Coding Club</label>
+
+                    <input type="checkbox" id="sports" name="facilities[]" value="sports">
+                    <label for="sports">Sports Complex</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Permanent Residential Address: *</label>
+                    <textarea id="address" name="address" rows="4" minlength="15" maxlength="250"
+                        placeholder="Enter complete address including PIN code (15–250 characters)..."
+                        required></textarea>
+                </div>
+            </fieldset>
+
+            <!-- Declaration Checkbox -->
+            <div class="form-group inline-group">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I confirm that all details entered above are accurate. *</label>
+            </div>
+
+            <!-- Form Buttons -->
+            <div class="button-group">
+                <button type="submit">Register Student</button>
+                <button type="reset">Clear Form</button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+
+</html>
