@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Portal | Dashboard</title>
+    <link rel="stylesheet" href="practical-8.css">
+</head>
+
+<body>
+
+    <!-- Top Identity Bar -->
+    <header>
+        <h1>University Student Portal</h1>
+        <div class="student-badge">Welcome, Student • ID: 2610990123</div>
+    </header>
+
+    <!-- Organized Navigation Menu -->
+    <nav aria-label="Main Portal Navigation">
+        <ul>
+            <li><a href="#overview">Dashboard Overview</a></li>
+            <li><a href="#courses">Enrolled Courses</a></li>
+            <li><a href="#requests">Academic Requests</a></li>
+            <li><a href="#support">Helpdesk & Feedback</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- System Status / Feedback Banner -->
+        <div class="feedback-banner feedback-info" role="status" id="globalAlert">
+            <div>
+                <strong>Notice:</strong> End-semester exam form submission is open until <strong>December 15,
+                    2026</strong>.
+            </div>
+            <button type="button" class="btn btn-secondary"
+                onclick="document.getElementById('globalAlert').style.display='none'">Dismiss</button>
+        </div>
+
+        <!-- Section 1: Dashboard Overview -->
+        <section id="overview" class="card">
+            <h2>Academic Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-value">86.4%</span>
+                    <span class="stat-label">Overall Attendance</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value">8.72</span>
+                    <span class="stat-label">Current CGPA</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value">4</span>
+                    <span class="stat-label">Active Courses</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value">1</span>
+                    <span class="stat-label">Pending Assignment</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Structured Course Table -->
+        <section id="courses" class="card">
+            <h2>Current Semester Courses</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Credits</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CS301</td>
+                        <td>Data Structures & Algorithms</td>
+                        <td>4</td>
+                        <td><span class="status-pill">Active</span></td>
+                        <td><button type="button" class="btn btn-secondary"
+                                onclick="showToast('Opened CS301 syllabus and lab materials.')">View Materials</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>CS302</td>
+                        <td>Database Management Systems</td>
+                        <td>4</td>
+                        <td><span class="status-pill">Active</span></td>
+                        <td><button type="button" class="btn btn-secondary"
+                                onclick="showToast('Opened CS302 syllabus and lab materials.')">View Materials</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>MA204</td>
+                        <td>Discrete Mathematics</td>
+                        <td>3</td>
+                        <td><span class="status-pill">Active</span></td>
+                        <td><button type="button" class="btn btn-secondary"
+                                onclick="showToast('Opened MA204 syllabus and notes.')">View Materials</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Inline Action Feedback Message -->
+            <div id="courseFeedback" class="form-feedback" role="status"></div>
+        </section>
+
+        <!-- Section 3: Interactive Forms & Feedback Messages -->
+        <div class="forms-grid">
+
+            <!-- Form 1: Leave / Certificate Request -->
+            <section id="requests" class="card">
+                <h2>Submit Academic Request</h2>
+                <form
+                    onsubmit="handleFormSubmit(event, 'requestFeedback', 'Your request has been submitted to the Academic Office. Reference ID: #REQ-2026.')">
+                    <div class="form-group">
+                        <label for="requestType">Request Category *</label>
+                        <select id="requestType" name="requestType" required>
+                            <option value="" disabled selected>-- Select request type --</option>
+                            <option value="bonafide">Bonafide Certificate</option>
+                            <option value="leave">Medical / Duty Leave</option>
+                            <option value="transcript">Grade Card / Transcript</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requestDate">Required By Date *</label>
+                        <input type="date" id="requestDate" name="requestDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requestReason">Brief Reason / Details *</label>
+                        <textarea id="requestReason" name="requestReason" rows="3"
+                            placeholder="State the purpose of your request..." required></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">Submit Request</button>
+                        <button type="reset" class="btn btn-secondary">Clear</button>
+                    </div>
+
+                    <div id="requestFeedback" class="form-feedback" role="alert"></div>
+                </form>
+            </section>
+
+            <!-- Form 2: Portal Support & Feedback -->
+            <section id="support" class="card">
+                <h2>IT Helpdesk & Portal Feedback</h2>
+                <form
+                    onsubmit="handleFormSubmit(event, 'supportFeedback', 'Thank you! Your ticket has been logged. Our support team will reply within 24 hours.')">
+                    <div class="form-group">
+                        <label for="issueSubject">Subject *</label>
+                        <input type="text" id="issueSubject" name="issueSubject"
+                            placeholder="e.g., Attendance discrepancy in CS301" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Urgency Level *</label>
+                        <select id="priority" name="priority" required>
+                            <option value="normal" selected>Normal</option>
+                            <option value="high">High (Exam / Deadline Related)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueMessage">Describe Your Issue or Feedback *</label>
+                        <textarea id="issueMessage" name="issueMessage" rows="3"
+                            placeholder="Provide clear details so we can resolve it quickly..." required></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">Send Feedback</button>
+                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    </div>
+
+                    <div id="supportFeedback" class="form-feedback" role="alert"></div>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 University Student Information System • Need help? Contact support@college.edu</p>
+    </footer>
+
+    <!-- Minimal Script for Immediate User Feedback -->
+    <script>
+        function handleFormSubmit(event, feedbackElementId, message) {
+            event.preventDefault();
+            const feedbackBox = document.getElementById(feedbackElementId);
+            feedbackBox.textContent = message;
+            feedbackBox.style.display = 'block';
+            event.target.reset();
+        }
+
+        function showToast(message) {
+            const box = document.getElementById('courseFeedback');
+            box.textContent = message;
+            box.style.display = 'block';
+        }
+    </script>
+
+</body>
+
+</html>
