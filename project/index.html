@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | PokeDex</title>
+    <link rel="icon" href="pokeball.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR: the checkbox trick makes the phone menu work without JavaScript -->
+    <header class="navbar-custom">
+        <a class="brand" href="index.html"><span class="ball"></span>PokeDex</a>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">&#9776;</label>
+        <nav class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="starters.html">Starters</a>
+            <a href="legendary.html">Legendary</a>
+            <a href="credits.html">Credits</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Gen 1 PokeDex</h1>
+        <p>Gotta catch 'em all! Explore the original Kanto Pokemon.</p>
+    </section>
+
+    <main class="grid">
+        <article class="card t-grass" data-num="001">
+            <div class="card-top"><a href="https://pkmncards.com/?s=bulbasaur" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/bulbasaur.png" alt="Bulbasaur">
+            </a></div>
+            <div class="card-body">
+                <h3>Bulbasaur</h3>
+                <div class="types"><span class="badge-type t-grass">Grass</span><span class="badge-type t-poison">Poison</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/bulbasaur" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-fire" data-num="004">
+            <div class="card-top"><a href="https://pkmncards.com/?s=charmander" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/charmander.png" alt="Charmander">
+            </a></div>
+            <div class="card-body">
+                <h3>Charmander</h3>
+                <div class="types"><span class="badge-type t-fire">Fire</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/charmander" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-water" data-num="007">
+            <div class="card-top"><a href="https://pkmncards.com/?s=squirtle" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/squirtle.png" alt="Squirtle">
+            </a></div>
+            <div class="card-body">
+                <h3>Squirtle</h3>
+                <div class="types"><span class="badge-type t-water">Water</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/squirtle" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-bug" data-num="012">
+            <div class="card-top"><a href="https://pkmncards.com/?s=butterfree" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/butterfree.png" alt="Butterfree">
+            </a></div>
+            <div class="card-body">
+                <h3>Butterfree</h3>
+                <div class="types"><span class="badge-type t-bug">Bug</span><span class="badge-type t-flying">Flying</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/butterfree" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-electric" data-num="025">
+            <div class="card-top"><a href="https://pkmncards.com/?s=pikachu" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/pikachu.png" alt="Pikachu">
+            </a></div>
+            <div class="card-body">
+                <h3>Pikachu</h3>
+                <div class="types"><span class="badge-type t-electric">Electric</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/pikachu" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-electric" data-num="026">
+            <div class="card-top"><a href="https://pkmncards.com/?s=bulbasaur" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/raichu.png" alt="Raichu">
+            </a></div>
+            <div class="card-body">
+                <h3>Raichu</h3>
+                <div class="types"><span class="badge-type t-electric">Electric</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/raichu" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-fire" data-num="037">
+            <div class="card-top"><a href="https://pkmncards.com/?s=bulbasaur" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/vulpix.png" alt="Vulpix">
+            </a></div>
+            <div class="card-body">
+                <h3>Vulpix</h3>
+                <div class="types"><span class="badge-type t-fire">Fire</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/vulpix" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-fire" data-num="038">
+            <div class="card-top"><a href="https://pkmncards.com/?s=ninetales" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/ninetales.png" alt="Ninetales">
+            </a></div>
+            <div class="card-body">
+                <h3>Ninetales</h3>
+                <div class="types"><span class="badge-type t-fire">Fire</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/ninetales" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-normal" data-num="039">
+            <div class="card-top"><a href="https://pkmncards.com/?s=jigglypuff" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/jigglypuff.png" alt="Jigglypuff">
+            </a></div>
+            <div class="card-body">
+                <h3>Jigglypuff</h3>
+                <div class="types"><span class="badge-type t-normal">Normal</span><span class="badge-type t-fairy">Fairy</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/jigglypuff" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-ground" data-num="050">
+            <div class="card-top"><a href="https://pkmncards.com/?s=diglett" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/diglett.png" alt="Diglett">
+            </a></div>
+            <div class="card-body">
+                <h3>Diglett</h3>
+                <div class="types"><span class="badge-type t-ground">Ground</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/diglett" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-normal" data-num="052">
+            <div class="card-top"><a href="https://pkmncards.com/?s=meowth" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/meowth.png" alt="Meowth">
+            </a></div>
+            <div class="card-body">
+                <h3>Meowth</h3>
+                <div class="types"><span class="badge-type t-normal">Normal</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/meowth" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-water" data-num="054">
+            <div class="card-top"><a href="https://pkmncards.com/?s=psyduck" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/psyduck.png" alt="Psyduck">
+            </a></div>
+            <div class="card-body">
+                <h3>Psyduck</h3>
+                <div class="types"><span class="badge-type t-water">Water</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/psyduck" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-fire" data-num="059">
+            <div class="card-top"><a href="https://pkmncards.com/?s=arcanine" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/arcanine.png" alt="Arcanine">
+            </a></div>
+            <div class="card-body">
+                <h3>Arcanine</h3>
+                <div class="types"><span class="badge-type t-fire">Fire</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/arcanine" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-psychic" data-num="063">
+            <div class="card-top"><a href="https://pkmncards.com/?s=abra" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/abra.png" alt="Abra">
+            </a></div>
+            <div class="card-body">
+                <h3>Abra</h3>
+                <div class="types"><span class="badge-type t-psychic">Psychic</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/abra" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-rock" data-num="074">
+            <div class="card-top"><a href="https://pkmncards.com/?s=geodude" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/geodude.png" alt="Geodude">
+            </a></div>
+            <div class="card-body">
+                <h3>Geodude</h3>
+                <div class="types"><span class="badge-type t-rock">Rock</span><span class="badge-type t-ground">Ground</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/geodude" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-ghost" data-num="092">
+            <div class="card-top"><a href="https://pkmncards.com/?s=gastly" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/gastly.png" alt="Gastly">
+            </a></div>
+            <div class="card-body">
+                <h3>Gastly</h3>
+                <div class="types"><span class="badge-type t-ghost">Ghost</span><span class="badge-type t-poison">Poison</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/gastly" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-ghost" data-num="094">
+            <div class="card-top"><a href="https://pkmncards.com/?s=psyduck" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/gengar.png" alt="Gengar">
+            </a></div>
+            <div class="card-body">
+                <h3>Gengar</h3>
+                <div class="types"><span class="badge-type t-ghost">Ghost</span><span class="badge-type t-poison">Poison</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/gengar" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-rock" data-num="095">
+            <div class="card-top"><a href="https://pkmncards.com/?s=onix" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/onix.png" alt="Onix">
+            </a></div>
+            <div class="card-body">
+                <h3>Onix</h3>
+                <div class="types"><span class="badge-type t-rock">Rock</span><span class="badge-type t-ground">Ground</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/onix" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-bug" data-num="123">
+            <div class="card-top"><a href="https://pkmncards.com/?s=scyther" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/scyther.png" alt="Scyther">
+            </a></div>
+            <div class="card-body">
+                <h3>Scyther</h3>
+                <div class="types"><span class="badge-type t-bug">Bug</span><span class="badge-type t-flying">Flying</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/scyther" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-water" data-num="129">
+            <div class="card-top"><a href="https://pkmncards.com/?s=magikarp" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/magikarp.png" alt="Magikarp">
+            </a></div>
+            <div class="card-body">
+                <h3>Magikarp</h3>
+                <div class="types"><span class="badge-type t-water">Water</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/magikarp" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-water" data-num="130">
+            <div class="card-top"><a href="https://pkmncards.com/?s=gyarados" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/gyarados.png" alt="Gyarados">
+            </a></div>
+            <div class="card-body">
+                <h3>Gyarados</h3>
+                <div class="types"><span class="badge-type t-water">Water</span><span class="badge-type t-flying">Flying</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/gyarados" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-water" data-num="131">
+            <div class="card-top"><a href="https://pkmncards.com/?s=lapras" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/lapras.png" alt="Lapras">
+            </a></div>
+            <div class="card-body">
+                <h3>Lapras</h3>
+                <div class="types"><span class="badge-type t-water">Water</span><span class="badge-type t-ice">Ice</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/lapras" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-normal" data-num="133">
+            <div class="card-top"><a href="https://pkmncards.com/?s=psyduck" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/eevee.png" alt="Eevee">
+            </a></div>
+            <div class="card-body">
+                <h3>Eevee</h3>
+                <div class="types"><span class="badge-type t-normal">Normal</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/eevee" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-normal" data-num="143">
+            <div class="card-top"><a href="https://pkmncards.com/?s=psyduck" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/snorlax.png" alt="Snorlax">
+            </a></div>
+            <div class="card-body">
+                <h3>Snorlax</h3>
+                <div class="types"><span class="badge-type t-normal">Normal</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/snorlax" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-dragon" data-num="147">
+            <div class="card-top"><a href="https://pkmncards.com/?s=psyduck" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/dratini.png" alt="Dratini">
+            </a></div>
+            <div class="card-body">
+                <h3>Dratini</h3>
+                <div class="types"><span class="badge-type t-dragon">Dragon</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/dratini" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-dragon" data-num="148">
+            <div class="card-top"><a href="https://pkmncards.com/?s=psyduck" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/dragonair.png" alt="Dragonair">
+            </a></div>
+            <div class="card-body">
+                <h3>Dragonair</h3>
+                <div class="types"><span class="badge-type t-dragon">Dragon</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/dragonair" target="_blank">View Info</a>
+            </div>
+        </article>
+        <article class="card t-dragon" data-num="149">
+            <div class="card-top"><a href="https://pkmncards.com/?s=psyduck" target="_blank">
+                <img src="https://img.pokemondb.net/sprites/home/normal/dragonite.png" alt="Dragonite">
+            </a></div>
+            <div class="card-body">
+                <h3>Dragonite</h3>
+                <div class="types"><span class="badge-type t-dragon">Dragon</span><span class="badge-type t-flying">Flying</span></div>
+                <a class="btn-info" href="https://pokemondb.net/pokedex/dragonite" target="_blank">View Info</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <p>Made by Lisha, Simran &amp; Vansh</p>
+        <p>Data &amp; images: <a href="https://pokemondb.net" target="_blank">pokemondb.net</a></p>
+    </footer>
+
+</body>
+</html>
