@@ -1,0 +1,202 @@
+/* ========== 1. VARIABLES (sets named colors to be used later) ========== */
+:root {
+    --red: #ff3c3c;
+    --yellow: #ffcb05;
+    --bg: #12141f;
+    --card: #1e2133;
+    --text: #f1f3ff;
+    --muted: #9aa0bd;
+}
+
+/* ========== 2. RESET ========== */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+body { 
+    font-family: 'Poppins', sans-serif; 
+    background: var(--bg); 
+    color: var(--text); 
+}
+a { text-decoration: none; }
+
+/* ========== 3. TYPE COLOURS (used by cards AND badges via --c) ========== */
+.t-grass { --c: #4caf50; }   
+.t-poison { --c: #ab47bc; }  
+.t-fire { --c: #ff7043; }
+.t-flying { --c: #7e9cf0; }  
+.t-water { --c: #2196f3; }   
+.t-bug { --c: #9ccc65; }
+.t-electric { --c: #fbc02d; } 
+.t-normal { --c: #a1887f; } 
+.t-fairy { --c: #f48fb1; }
+.t-ground { --c: #c9a24b; }  
+.t-psychic { --c: #ec407a; } 
+.t-rock { --c: #8d8d6e; }
+.t-ghost { --c: #7e57c2; }   
+.t-dragon { --c: #5c6bc0; }  
+.t-ice { --c: #26c6da; }
+
+/* ========== 4. NAVBAR ========== */
+.navbar-custom {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 40px;
+    background: rgba(18, 20, 31, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--red);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 800; color: var(--text); }
+/* Mini pokeball drawn with only CSS */
+.ball {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 3px solid #fff;
+    background: linear-gradient(var(--red) 45%, #fff 45%);
+    position: relative;
+}
+.ball::after {   /* the centre button */
+    content: ""; position: absolute; top: 50%; left: 50%;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #fff; border: 2px solid #333;
+    transform: translate(-50%, -50%);
+}
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { 
+    position: relative; 
+    padding: 6px 0; 
+    color: var(--muted); 
+    font-weight: 600; 
+    transition: color 0.3s; 
+}
+.nav-links a::after {   /* animated underline */
+    content: ""; 
+    position: absolute; 
+    left: 0; 
+    bottom: 0;
+    width: 0; 
+    height: 3px; 
+    border-radius: 3px;
+    background: var(--yellow); 
+    transition: width 0.3s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+#menu-toggle, .hamburger { display: none; }
+.hamburger { font-size: 1.8rem; cursor: pointer; }
+
+/* ========== 5. HERO ========== */
+.hero {
+    position: relative; overflow: hidden; text-align: center;
+    padding: 70px 20px;
+    background: radial-gradient(circle at top, #2b2f55, var(--bg) 70%);
+}
+.hero h1 {
+    font-size: 3.2rem; font-weight: 800;
+    background: linear-gradient(90deg, var(--yellow), var(--red));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero p { margin-top: 10px; color: var(--muted); }
+.hero::before {   /* big faded pokeball in the background */
+    content: ""; position: absolute; right: -80px; top: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: linear-gradient(var(--red) 46%, #fff 46%, #fff 54%, #333 54%);
+    opacity: 0.08;
+}
+.hero::after {   /* glowing line at the bottom */
+    content: ""; position: absolute; bottom: 0; left: 20%; right: 20%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+}
+
+/* ========== 6. CARD GRID (flexbox) ========== */
+.grid { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 28px; 
+    padding: 50px 20px; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+/* ========== 7. CARD ========== */
+.card {
+    position: relative; overflow: hidden;
+    width: 220px; border: none; border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-10px) scale(1.03); box-shadow: 0 15px 30px var(--c); }
+.card::before {   /* big number watermark taken from data-num */
+    content: "#" attr(data-num);
+    position: absolute; top: 10px; left: 14px; z-index: 1;
+    font-size: 1.1rem; font-weight: 800; color: rgba(255, 255, 255, 0.85);
+}
+.card-top {
+    position: relative; display: flex; justify-content: center; align-items: center;
+    height: 170px;
+    background: radial-gradient(circle at 50% 60%, var(--c), transparent 75%), #151728;
+}
+.card-top::after {   /* soft shadow under the pokemon */
+    content: ""; position: absolute; bottom: 14px;
+    width: 90px; height: 12px; border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35); filter: blur(4px);
+}
+.card-top img { position: relative; z-index: 2; width: 130px; height: 130px; transition: transform 0.3s; }
+.card:hover .card-top img { transform: scale(1.15) rotate(-4deg); }
+.card-body { padding: 16px; text-align: center; }
+.card-body h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 10px; }
+.types { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+.badge-type {
+    padding: 3px 12px; border-radius: 50px;
+    background: var(--c, #555); color: #fff;
+    font-size: 0.75rem; font-weight: 600;
+}
+
+/* ========== 8. BUTTON ========== */
+.btn-info {
+    display: inline-block; padding: 7px 22px; border-radius: 50px;
+    border: 2px solid var(--c); color: var(--text); font-weight: 600; font-size: 0.9rem;
+    transition: background 0.3s;
+}
+.btn-info:hover { background: var(--c); color: #fff; }
+
+/* ========== 9. CREDITS PAGE ========== */
+.avatar {
+    position: relative; z-index: 2;
+    width: 100px; height: 100px; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 2.8rem; font-weight: 800; color: #fff;
+    background: var(--c); border: 4px solid #fff;
+}
+.info-box {
+    width: 100%; max-width: 620px; padding: 30px; border-radius: 20px;
+    background: var(--card); border-left: 6px solid var(--yellow); line-height: 1.8;
+}
+.info-box h2 { margin-bottom: 10px; color: var(--yellow); }
+.info-box ul { margin-left: 20px; color: var(--muted); }
+
+/* ========== 10. FOOTER ========== */
+.footer { position: relative; text-align: center; padding: 35px 20px; background: #0c0d16; color: var(--muted); }
+.footer::before {   /* red-yellow stripe on top of footer */
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--yellow), var(--red));
+}
+.footer a { color: var(--yellow); }
+
+/* ========== 11. PHONES ========== */
+@media (max-width: 750px) {
+    .navbar-custom { padding: 14px 20px; }
+    .hamburger { display: block; }
+    .nav-links {
+        display: none; flex-direction: column; gap: 15px;
+        position: absolute; top: 100%; left: 0; width: 100%;
+        padding: 20px; background: var(--bg); border-bottom: 3px solid var(--red);
+    }
+    #menu-toggle:checked ~ .nav-links { display: flex; }
+    .hero h1 { font-size: 2.2rem; }
+    .card { width: 160px; }
+    .card-top { height: 140px; }
+    .card-top img { width: 100px; height: 100px; }
+}
