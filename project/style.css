@@ -97,12 +97,7 @@ a { text-decoration: none; }
     -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero p { margin-top: 10px; color: var(--muted); }
-.hero::before {   /* big faded pokeball in the background */
-    content: ""; position: absolute; right: -80px; top: -80px;
-    width: 300px; height: 300px; border-radius: 50%;
-    background: linear-gradient(var(--red) 46%, #fff 46%, #fff 54%, #333 54%);
-    opacity: 0.08;
-}
+
 .hero::after {   /* glowing line at the bottom */
     content: ""; position: absolute; bottom: 0; left: 20%; right: 20%; height: 3px;
     background: linear-gradient(90deg, transparent, var(--yellow), transparent);
@@ -146,7 +141,7 @@ a { text-decoration: none; }
 .card-top img { position: relative; z-index: 2; width: 130px; height: 130px; transition: transform 0.3s; }
 .card:hover .card-top img { transform: scale(1.15); }
 .card-body { padding: 16px; text-align: center; }
-.card-body h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 10px; }
+.card-body h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 10px; color: white;}
 .types { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
 .badge-type {
     padding: 3px 12px; border-radius: 50px;
